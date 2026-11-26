@@ -177,13 +177,20 @@ fn is_on(v: &bool) -> bool {
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct UpdateConfig {
+    /// The launcher's check for new launcher releases.
     #[serde(default = "yes")]
     pub check: bool,
+    /// The Simplified Importer's check for new Simplified for Swofty releases.
+    #[serde(default = "yes")]
+    pub importer: bool,
 }
 
 impl Default for UpdateConfig {
     fn default() -> Self {
-        Self { check: true }
+        Self {
+            check: true,
+            importer: true,
+        }
     }
 }
 

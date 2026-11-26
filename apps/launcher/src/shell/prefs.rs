@@ -23,6 +23,8 @@ pub(crate) struct Prefs {
     pub(crate) send_room_crash_logs: bool,
     /// `updates.check` from config.json, read when the library loads.
     pub(crate) update_check: bool,
+    /// `updates.importer` from config.json: the Simplified Importer's check for new addon releases.
+    pub(crate) importer_check: bool,
     pub(crate) start_store: bool,
     pub(crate) vr_profiles: BTreeSet<String>,
 }
@@ -39,6 +41,7 @@ impl Prefs {
             update_off_addons: config.update_off_addons,
             send_room_crash_logs: config.send_room_crash_logs,
             update_check: config.updates.check,
+            importer_check: config.updates.importer,
             start_store: config.launch.start_store,
             vr_profiles: config.vr_profiles.clone(),
         }

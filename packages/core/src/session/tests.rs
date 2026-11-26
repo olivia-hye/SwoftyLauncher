@@ -605,9 +605,11 @@ fn steam_command_shape() {
 #[test]
 fn old_update_settings_still_load() {
     let json = serde_json::to_value(UpdateConfig::default()).unwrap();
-    assert_eq!(json, serde_json::json!({ "check": true }));
+    assert_eq!(json, serde_json::json!({ "check": true, "importer": true }));
     let off: UpdateConfig = serde_json::from_str(r#"{"check":false}"#).unwrap();
     assert!(!off.check);
+    let importer_off: UpdateConfig = serde_json::from_str(r#"{"importer":false}"#).unwrap();
+    assert!(importer_off.check && !importer_off.importer);
     let old = r#"{
             "data_version": 3,
             "updates": { "check": true, "skip": "1.0.7", "checked_at": 1790000000, "latest": "v1.0.7" },

@@ -50,6 +50,7 @@ impl Shell {
         self.prefs.vr_profiles = config.vr_profiles;
         self.prefs.start_store = config.launch.start_store;
         self.prefs.update_check = config.updates.check;
+        self.prefs.importer_check = config.updates.importer;
         if matches!(self.navigation.page, Page::Section(i) if i >= self.library.sections.len()) {
             self.navigation.page = Page::Addons;
         }
