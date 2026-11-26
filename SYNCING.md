@@ -203,8 +203,9 @@ Then, with the launcher closed, replace the two binaries from the
 <install>\bin\swofty-launcher.exe
 ```
 
-The build uses the same addresses as upstream's release build
-(`SWOFTY_LOGS_URL`, `SWOFTY_USAGE_URL`, `SWOFTY_ADS_URL`). Leave `loader\`,
+The build bakes in the log and usage addresses. It does **not** set
+`SWOFTY_ADS_URL`, so fork builds show no ads (upstream's code leaves them out
+when that variable is missing). Leave `loader\`,
 `dxc\` and `bin\swofty-ui.exe` alone unless upstream changed them: only
 `swofty.exe` and `swofty-launcher.exe` are produced here. If the release notes
 mention a new loader or UI, install the official release first and then overlay

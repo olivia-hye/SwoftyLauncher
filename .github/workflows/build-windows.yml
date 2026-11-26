@@ -22,7 +22,6 @@ jobs:
         env:
           SWOFTY_LOGS_URL: https://api.f1.swofty.net/v1/logs
           SWOFTY_USAGE_URL: https://api.f1.swofty.net
-          SWOFTY_ADS_URL: https://ads.swofty.net
 
       - uses: actions/upload-artifact@v7
         with:
