@@ -564,7 +564,9 @@ impl Shell {
     }
 
     pub(crate) fn update_bar(&self, p: Palette) -> Option<impl IntoElement> {
-        if !self.prefs.update_check || !self.updates.runs_from_release() {
+        if (!self.prefs.update_check && !self.prefs.importer_check)
+            || !self.updates.runs_from_release()
+        {
             return None;
         }
         let bar = h_flex()
@@ -708,9 +710,11 @@ impl Updates {
         Self::ask_trial(host, cx);
         let (u, needs) = host.split();
         let now = update::now_secs();
-        let check_launcher = needs.store.config().updates.check;
-        let addon_due = !manual && u.addon.probe_due(now);
-        let launcher_due = manual || ((check_launcher || u.switch_now) && u.launcher.probe_due(now));
+        let config = needs.store.config();
+        let check_updates = config.updates.check;
+        let importer_check = config.updates.importer;
+        let addon_due = importer_check && !manual && u.addon.probe_due(now);
+        let launcher_due = manual || ((check_updates || u.switch_now) && u.launcher.probe_due(now));
         if u.checking
             || matches!(u.phase, Phase::Installing | Phase::Restarting)
             || !(addon_due || launcher_due)

@@ -253,8 +253,12 @@ fn is_on(v: &bool) -> bool {
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct UpdateConfig {
+    /// The launcher's check for new launcher releases.
     #[serde(default = "yes")]
     pub check: bool,
+    /// The Simplified Importer's check for new Simplified for Swofty releases.
+    #[serde(default = "yes")]
+    pub importer: bool,
     /// The player went back from the redesign to the normal launcher, so updates never move them onto it again.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub old_design: bool,
@@ -274,6 +278,7 @@ impl Default for UpdateConfig {
     fn default() -> Self {
         Self {
             check: true,
+            importer: true,
             old_design: false,
             design_seconds: 0,
             design_answered: false,
