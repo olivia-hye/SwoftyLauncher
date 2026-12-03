@@ -22,7 +22,7 @@ apps/launcher/src/features/update.rs  tick(), update_bar()
 apps/launcher/src/shell/prefs.rs      Prefs::update_check, Prefs::importer_check
 apps/launcher/src/shell/reload.rs     their values after a library reload
 docs/reference/cli.md                 the "updates" key table
-.github/workflows/build-windows.yml   manual Windows build
+.github/workflows/build-windows.yml   the fork's own manual Windows build (upstream ships none)
 ```
 
 Plus two housekeeping entries that are not part of the feature:
@@ -44,7 +44,7 @@ git grep -n "update_check\|update_bar" upstream/main -- apps/launcher
 
 History so far:
 
-| Was | Now (1.10.53) |
+| Was | Now (1.10.101) |
 |---|---|
 | `apps/launcher/src/shell.rs` (pre-1.8.23) | `apps/launcher/src/shell/` (module) |
 | `apps/launcher/src/update.rs` | `apps/launcher/src/features/update.rs` |
@@ -57,6 +57,10 @@ History so far:
 Do not resurrect a deleted path. Move the change to the module that holds it
 now: the `Prefs` field is set in `Prefs::from_config` (used at startup) and in
 `shell/reload.rs`, exactly where `update_check` is.
+
+1.10.101 added `games/`, `installer/` and multi-game support, but the launcher
+and CLI package names (`swofty-launcher`, `swofty-cli`) and the paths above did
+not change.
 
 ## Before you sync
 
@@ -149,12 +153,13 @@ Confirm only your files differ:
 git diff --stat upstream/main HEAD
 ```
 
-Expect your files and nothing else — with upstream 1.10.53 that is 11 entries:
+Expect your files and nothing else - with upstream 1.10.101 that is 11 entries:
 
 - the feature: `packages/core/src/session/mod.rs`, `session/tests.rs`,
   `apps/launcher/src/features/update.rs`, `apps/launcher/src/shell/prefs.rs`,
   `apps/launcher/src/shell/reload.rs`, `docs/reference/cli.md`
-- `.github/workflows/build-windows.yml` and `SYNCING.md`
+- `.github/workflows/build-windows.yml` as an **addition** (upstream has no
+  manual Windows build) and `SYNCING.md`
 - `.github/workflows/ci.yml` and `pages.yml` as **deletions** (you deleted them)
 - `packages/core/src/game_folder/entitlement.rs` (your own edit, not part of
   this feature)
