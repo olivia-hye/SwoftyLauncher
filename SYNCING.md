@@ -44,7 +44,7 @@ git grep -n "update_check\|update_bar" upstream/main -- apps/launcher
 
 History so far:
 
-| Was | Now (1.10.101) |
+| Was | Now (1.13.44) |
 |---|---|
 | `apps/launcher/src/shell.rs` (pre-1.8.23) | `apps/launcher/src/shell/` (module) |
 | `apps/launcher/src/update.rs` | `apps/launcher/src/features/update.rs` |
@@ -60,7 +60,27 @@ now: the `Prefs` field is set in `Prefs::from_config` (used at startup) and in
 
 1.10.101 added `games/`, `installer/` and multi-game support, but the launcher
 and CLI package names (`swofty-launcher`, `swofty-cli`) and the paths above did
-not change.
+not change. 1.13.44 kept those paths too. Two things moved inside the files:
+
+- `UpdateConfig` gained the redesign fields (`old_design`, `design_seconds`,
+  `design_answered`) beside `check`; keep them, and put `importer` (default
+  `true`) next to `check`. The serialized default is still
+  `{"check":true,"importer":true}` because the redesign fields are skipped
+  when unset.
+- `Updates::tick` gained `manual`: a click on **Check for updates** forces the
+  launcher check only, and `switch_now` bypasses `updates.check` for a line
+  switch. Apply the fork's switch as
+  `addon_due = importer_check && !manual && u.addon.probe_due(now)` and leave
+  the upstream launcher terms (`manual || ((check_updates || u.switch_now) && ...)`)
+  alone. `launcher_notices()` stays keyed to `update_check`; `update_bar()`
+  still shows when either prefs switch is on.
+
+1.13.44's release zip (`swofty-launcher-v<version>-windows-x86_64.zip`) is
+built by upstream's `release.yml`/`release-binaries.yml` and now carries
+`cores/`, `native/f1_manager_24/`, the native C++ `loader/`, `dxc/` and
+`bin/swofty-ui.exe` as well as the two Rust binaries. This fork's
+`build-windows.yml` still builds only `swofty.exe` and `swofty-launcher.exe`;
+take the rest from the official zip.
 
 ## Before you sync
 
@@ -153,7 +173,7 @@ Confirm only your files differ:
 git diff --stat upstream/main HEAD
 ```
 
-Expect your files and nothing else - with upstream 1.10.101 that is 11 entries:
+Expect your files and nothing else - with upstream 1.13.44 that is 11 entries:
 
 - the feature: `packages/core/src/session/mod.rs`, `session/tests.rs`,
   `apps/launcher/src/features/update.rs`, `apps/launcher/src/shell/prefs.rs`,
@@ -200,8 +220,11 @@ curl -X POST \
   -d '{"ref":"main"}'
 ```
 
-Then, with the launcher closed, replace the two binaries from the
-`windows-binaries` artifact:
+Then, with the launcher closed, install the official release zip for the same
+version into the install root (merge it in: `bin/`, `loader/`, `dxc/`,
+`cores/`, `native/f1_manager_24/`; back up the install root and the data
+folder first), and replace the two binaries from the `windows-binaries`
+artifact:
 
 ```
 <install>\bin\swofty.exe
@@ -210,11 +233,11 @@ Then, with the launcher closed, replace the two binaries from the
 
 The build bakes in the log and usage addresses. It does **not** set
 `SWOFTY_ADS_URL`, so fork builds show no ads (upstream's code leaves them out
-when that variable is missing). Leave `loader\`,
-`dxc\` and `bin\swofty-ui.exe` alone unless upstream changed them: only
+when that variable is missing). Leave `loader\`, `dxc\`, `cores\`,
+`native\`, and `bin\swofty-ui.exe` from the official zip alone: only
 `swofty.exe` and `swofty-launcher.exe` are produced here. If the release notes
-mention a new loader or UI, install the official release first and then overlay
-these two files.
+mention a new loader or UI, install the official release zip first and then
+overlay these two files, as above.
 
 ## Restore your local changes
 
